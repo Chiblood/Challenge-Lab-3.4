@@ -27,8 +27,10 @@ Explanation: We cannot do any operations on the string so the length remains the
 
 Hint: Sliding Window, Two Pointers, Stack
 */
-public class Solution {
-    public int MinLength(string s) {
+public class Solution
+{
+    public int MinLength(string s)
+    {
         string prev;
         do
         {
@@ -36,5 +38,30 @@ public class Solution {
             s = s.Replace("AB", "").Replace("CD", "");
         } while (s.Length != prev.Length);
         return s.Length;
+    }
+    public static void Main(string[] args)
+    {
+        string input = GetUserInput("Enter a string: ");
+        Solution solution = new Solution();
+        int result = solution.MinLength(input);
+        Console.WriteLine($"The minimum length of the resulting string is: {result}");
+    }
+    /// <summary> Prompts the user for input and ensures a non-empty string is returned. This is the non-generic overload.</summary>
+    /// <param name="prompt">The message to display to the user.</param>
+    /// <returns>A non-null, non-whitespace string from the user.</returns>
+    /// <exception cref="ArgumentNullException">Thrown if the prompt is null.</exception>
+    private static string GetUserInput(string prompt)
+    {
+        string? input;
+        do
+        {
+            Console.Write(prompt);
+            input = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine("Input cannot be empty. Please try again.");
+            }
+        } while (string.IsNullOrWhiteSpace(input));
+        return input;
     }
 }
